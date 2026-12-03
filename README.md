@@ -1,4 +1,4 @@
-# ARCPO: Closing the Replay–Policy Loop in Goal-Conditioned RL
+# ARCPO: Closing the Replay–Policy Loop in Online Goal-Conditioned RL
 
 <!-- TODO: paper title, authors, venue, arXiv / project links -->
 **[Paper Title]** · [Authors] · [Venue] · [arXiv] · [Project Page]
