@@ -1,0 +1,32 @@
+[project]
+name = "arcpo"
+version = "1.0.0"
+description = "ARC-PO on Gymnasium-Robotics (Fetch, Shadow Hand, PointMaze): PyTorch + MPI implementation"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "torch>=2.4",
+  "numpy>=2.0",
+  "gymnasium==1.4.0",
+  "gymnasium-robotics==1.4.2",
+  "mujoco==3.2.7",
+  "mpi4py>=4.0",
+  # Open MPI runtime from PyPI: puts `mpirun` inside .venv, no system MPI needed
+  "openmpi>=5.0; sys_platform == 'darwin' or sys_platform == 'linux'",
+  # only for record_videos.py
+  "imageio>=2.30",
+  "imageio-ffmpeg>=0.5",
+]
+
+[tool.uv]
+package = false
+
+# ARC-PO trains on CPU workers (one MPI rank per core): use the CPU build of torch on Linux
+# instead of the multi-GB CUDA build. macOS wheels from PyPI are already CPU/MPS only.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]

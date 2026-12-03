@@ -1,0 +1,22 @@
+# per-folder uv environments: recreate with `uv sync`
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.idea/
+.vscode/
+
+# training outputs (ARCPO/)
+/ARCPO/arc_po_results/
+/ARCPO/saved_models*/
+/ARCPO/videos/
+
+# training outputs (JaxARCPO/)
+/JaxARCPO/runs/
+/JaxARCPO/arcpo_results/
+/JaxARCPO/sweep_claims/
+/JaxARCPO/sweep_gpu*.log
+/JaxARCPO/wandb/
+/JaxARCPO/pretrained/*/demo.html
+*.egg-info/

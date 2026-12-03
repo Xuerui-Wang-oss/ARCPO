@@ -1,0 +1,58 @@
+[project]
+name = "jaxarcpo"
+version = "1.0.0"
+description = "ARC-PO in JaxGCRL: GPU-accelerated goal-conditioned RL on MJX/Brax, with the JaxGCRL baselines."
+readme = "README.md"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+# Versions are those of the environment the paper's runs used (Python 3.12, jax 0.7.2).
+dependencies = [
+  "jax==0.7.2",
+  # Linux: CUDA 12 jaxlib plugin + NVIDIA libraries from PyPI (NVIDIA GPU); macOS: CPU only
+  "jax[cuda12]==0.7.2; sys_platform == 'linux'",
+  "flax==0.12.0",
+  "optax==0.2.9",
+  "orbax-checkpoint==0.12.12",
+  "brax==0.12.1",
+  "mujoco==3.2.7",
+  "mujoco-mjx==3.2.7",
+  "numpy>=2,<2.6",
+  "scipy>=1.15",
+  "matplotlib==3.11.2",
+  "tyro==1.0.17",
+  "wandb",
+  "wandb-osh",
+  # scripts/render_arcpo_video.py (MP4/GIF) and the tests
+  "imageio>=2.30",
+  "imageio-ffmpeg>=0.5",
+  "pillow>=10",
+  "pytest>=8",
+]
+
+[project.scripts]
+jaxgcrl = "run:cli"
+
+[project.urls]
+"JaxGCRL (upstream)" = "https://github.com/MichalBortkiewicz/JaxGCRL"
+
+[build-system]
+requires = [ "setuptools", "wheel" ]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = { find = {} }
+include-package-data = true
+py-modules = [ "run" ]
+
+[tool.setuptools.package-data]
+"jaxgcrl.envs" = ["**/assets/*"]
+
+[tool.ruff]
+line-length = 110
+indent-width = 4
+target-version = "py312"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
